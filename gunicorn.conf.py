@@ -1,0 +1,13 @@
+bind = "0.0.0.0:5000"
+
+workers = 4
+threads = 2
+timeout = 120
+
+worker_class = "gthread"
+accesslog = "-"
+errorlog = "-"
+loglevel = "info"
+capture_output = True
+reload = False
+

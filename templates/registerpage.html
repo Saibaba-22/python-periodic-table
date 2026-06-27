@@ -1,0 +1,512 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to $@! - Periodic Elements Table</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,150,255,.15), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(168,85,247,.12), transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(16,185,129,.10), transparent 30%),
+        linear-gradient(135deg,#020617,#08111f,#0f172a);
+    color:white;
+    position:relative;
+}
+
+/* Floating Elements Background */
+#particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.element-card{
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.15);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    animation:float linear infinite;
+    transform-style:preserve-3d;
+}
+
+.symbol{
+    font-size:34px;
+    font-weight:bold;
+}
+
+.name{
+    font-size:10px;
+    margin-top:3px;
+}
+
+.blue{
+    background:rgba(14,165,233,.15);
+    box-shadow:0 0 25px rgba(14,165,233,.4);
+}
+
+.purple{
+    background:rgba(168,85,247,.15);
+    box-shadow:0 0 25px rgba(168,85,247,.4);
+}
+
+.green{
+    background:rgba(16,185,129,.15);
+    box-shadow:0 0 25px rgba(16,185,129,.4);
+}
+
+.gold{
+    background:rgba(245,158,11,.15);
+    box-shadow:0 0 25px rgba(245,158,11,.4);
+}
+
+@keyframes float{
+    from{
+        transform:
+        translateY(110vh)
+        rotateY(0deg)
+        rotateZ(0deg);
+    }
+
+    to{
+        transform:
+        translateY(-130vh)
+        rotateY(360deg)
+        rotateZ(360deg);
+    }
+}
+
+/* Main Layout */
+.container{
+    position:relative;
+    z-index:2;
+    width:95%;
+    max-width:1200px;
+    height:100vh;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.header h1{
+    color:#38bdf8;
+    font-size:34px;
+    margin-bottom:5px;
+}
+
+.header h2{
+    font-size:20px;
+    font-weight:400;
+    color:#e2e8f0;
+}
+
+.main{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+}
+
+/* Logo */
+.logo-section{
+    flex:1;
+    text-align:center;
+}
+
+.atom{
+    font-size:130px;
+    color:#38bdf8;
+    text-shadow:
+    0 0 20px #38bdf8,
+    0 0 40px #38bdf8,
+    0 0 80px #38bdf8;
+}
+
+.logo-text{
+    margin-top:15px;
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+/* Form */
+.form-section{
+    flex:1;
+    max-width:420px;
+}
+
+.card{
+    background:rgba(10,20,40,.65);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:25px;
+    padding:22px;
+    box-shadow:0 0 40px rgba(14,165,233,.15);
+}
+
+.card h3{
+    text-align:center;
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.form-group{
+    margin-bottom:10px;
+}
+
+label{
+    display:block;
+    margin-bottom:4px;
+    font-size:13px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255, 255, 255, 0.896);
+    color:rgb(0, 0, 0);
+    outline:none;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#94a3b8;
+}
+
+textarea{
+    resize:none;
+    height:60px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:8px;
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(90deg,#0ea5e9,#3b82f6);
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 25px rgba(59,130,246,.5);
+}
+
+.success{
+    display:none;
+    margin-top:10px;
+    text-align:center;
+    color:#22c55e;
+    font-size:13px;
+}
+
+/* Footer */
+.footer{
+    text-align:center;
+    margin-top:15px;
+}
+
+.footer h4{
+    color:#38bdf8;
+    font-size:18px;
+}
+
+.footer p{
+    font-size:12px;
+    color:#cbd5e1;
+    margin-top:5px;
+}
+
+/* Mobile */
+@media(max-width:900px){
+
+body{
+    overflow:auto;
+}
+
+.container{
+    height:auto;
+    padding:20px 0;
+}
+
+.main{
+    flex-direction:column;
+    gap:20px;
+}
+
+.atom{
+    font-size:80px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Welcome to $@!</h1>
+        <h2>Periodic Elements Table with Virtualization</h2>
+    </div>
+
+    <div class="main">
+
+        <div class="logo-section">
+            <div class="atom">⚛</div>
+            <div class="logo-text">
+                Interactive Scientific Visualization Platform
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="card">
+
+                <h3>Register</h3>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" placeholder="Enter your age" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Purpose</label>
+                        <textarea placeholder="Enter purpose" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Send Link To</label>
+                        <select id="sendOption" required>
+    <option value="">Select Option</option>
+    <option value="email">Email</option>
+    <option value="whatsapp">WhatsApp</option>
+    <option value="telegram">Telegram</option>
+    <option value="sms">SMS</option>
+</select>
+                    </div>
+                    <div class="form-group" id="contactField" style="display:none;">
+    <label id="contactLabel">Contact</label>
+    <input
+        type="text"
+        id="contactInput"
+        placeholder=""
+        required
+    >
+</div>
+
+                    <button type="submit">
+                        Register & Send Periodic Table Link
+                    </button>
+
+                    <div class="success" id="successMsg">
+                        Registration Successful! Redirecting...
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <h4>Thank You For Registering</h4>
+        <p>
+            Check your Email, WhatsApp, Telegram or SMS for the Periodic Table link.
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+/* Floating Periodic Elements */
+
+const elements = [
+["H","Hydrogen"],
+["He","Helium"],
+["Li","Lithium"],
+["C","Carbon"],
+["O","Oxygen"],
+["N","Nitrogen"],
+["Na","Sodium"],
+["Ne","Neon"],
+["Mg","Magnesium"],
+["Si","Silicon"],
+["Fe","Iron"],
+["Cu","Copper"],
+["Ag","Silver"],
+["Au","Gold"]
+];
+
+const colors = ["blue","purple","green","gold"];
+
+const container = document.getElementById("particles");
+
+for(let i=0;i<25;i++){
+
+    const e =
+    elements[Math.floor(Math.random()*elements.length)];
+
+    const card = document.createElement("div");
+
+    card.className =
+    "element-card " +
+    colors[Math.floor(Math.random()*colors.length)];
+
+    card.innerHTML = `
+        <div class="symbol">${e[0]}</div>
+        <div class="name">${e[1]}</div>
+    `;
+
+    card.style.left = Math.random()*100 + "%";
+    card.style.top = Math.random()*100 + "%";
+    card.style.animationDuration =
+    (15 + Math.random()*25) + "s";
+
+    card.style.animationDelay =
+    (-Math.random()*20) + "s";
+
+    card.style.transform =
+    `scale(${0.7 + Math.random()*0.8})`;
+
+    container.appendChild(card);
+}
+
+/* Form Submit */
+
+document
+.getElementById("registerForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    document
+    .getElementById("successMsg")
+    .style.display="block";
+
+    setTimeout(()=>{
+        window.location.href="periodic-table.html";
+    },2000);
+
+});
+const sendOption =
+document.getElementById("sendOption");
+
+const contactField =
+document.getElementById("contactField");
+
+const contactLabel =
+document.getElementById("contactLabel");
+
+const contactInput =
+document.getElementById("contactInput");
+
+sendOption.addEventListener("change", () => {
+
+    const value = sendOption.value;
+
+    if(!value){
+        contactField.style.display = "none";
+        return;
+    }
+
+    contactField.style.display = "block";
+
+    switch(value){
+
+        case "email":
+            contactLabel.innerText =
+            "Enter Your Email";
+
+            contactInput.type =
+            "email";
+
+            contactInput.placeholder =
+            "example@email.com";
+        break;
+
+        case "whatsapp":
+            contactLabel.innerText =
+            "Enter Your WhatsApp Number";
+
+            contactInput.type =
+            "tel";
+
+            contactInput.placeholder =
+            "+91 9876543210";
+        break;
+
+        case "telegram":
+            contactLabel.innerText =
+            "Enter Your Telegram Username";
+
+            contactInput.type =
+            "text";
+
+            contactInput.placeholder =
+            "@username";
+        break;
+
+        case "sms":
+            contactLabel.innerText =
+            "Enter Your Mobile Number";
+
+            contactInput.type =
+            "tel";
+
+            contactInput.placeholder =
+            "+91 9876543210";
+        break;
+    }
+
+});
+</script>
+
+</body>
+</html>
+```
+
